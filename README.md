@@ -23,7 +23,15 @@ Dibangun menggunakan Laravel 12 dan Laravel Sanctum untuk authentication.
 * Laravel Sanctum (API Authentication)
 
 ---
+## 🗄️ Database
 
+Database menggunakan MySQL.
+
+Table default dari Laravel:
+- users
+- migrations
+- cache, jobs, sessions
+---
 ## ⚙️ Installation
 
 ### 1. Clone Repository
@@ -48,7 +56,7 @@ cp .env.example .env
 Edit database di `.env`:
 
 ```env
-DB_DATABASE=resto_app
+DB_DATABASE=meja_db
 DB_USERNAME=root
 DB_PASSWORD=
 ```

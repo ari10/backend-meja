@@ -49,7 +49,7 @@ class AuthController extends Controller
         $token = $user->createToken('auth_token')->plainTextToken;
 
         return response()->json([
-            'token' => $token,
+            'token' => $user->createToken('auth_token')->plainTextToken,
             'user' => $user
         ]);
     }

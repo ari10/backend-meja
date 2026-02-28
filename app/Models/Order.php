@@ -10,4 +10,10 @@ class Order extends Model
     'user_id',
     'status',
     'total'];
+    
+     public function items()
+    {
+        return $this->hasMany(OrderItem::class);
+    }
 }
+

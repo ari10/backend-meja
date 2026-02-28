@@ -12,4 +12,8 @@ class OrderItem extends Model
         'qty',
         'price'
     ];
+      public function food()
+    {
+        return $this->belongsTo(Food::class);
+    }
 }

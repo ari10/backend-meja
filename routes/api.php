@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\API\AuthController;
 use App\Http\Controllers\API\TableController;
 use App\Http\Controllers\API\OrderController;
+use App\Http\Controllers\API\FoodController;
 
 // 🔐 MODELS
 use App\Models\Food;
@@ -41,7 +42,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/foods', function () {
         return Food::all();
     });
-
+    Route::get('/foods', [FoodController::class, 'index']);
+    Route::post('/foods', [FoodController::class, 'store']);
+    Route::put('/foods/{id}', [FoodController::class, 'update']);
+    Route::delete('/foods/{id}', [FoodController::class, 'destroy']);
+    
     // ORDERS
     Route::post('/orders/open/{tableId}', [OrderController::class, 'open']);
     Route::post('/orders/{id}/add-item', [OrderController::class, 'addItem']);

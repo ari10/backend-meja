@@ -1,18 +1,33 @@
 # 🍽️ Resto App - Backend API
 
-Backend API untuk aplikasi manajemen restoran.
-Dibangun menggunakan Laravel 12 dan Laravel Sanctum untuk authentication.
+Backend API untuk aplikasi manajemen restoran, dibangun menggunakan Laravel.
 
 ---
 
-## 🚀 Features (Current Progress)
+## 🚀 Features
 
-* Authentication (API)
+### 🔐 Authentication
 
-  * Register user (multi role: pelayan, kasir)
-  * Login user (token based)
-  * Get authenticated user
-  * Logout (revoke token)
+* Login & Register
+* Token-based authentication (Sanctum)
+* Role: kasir & pelayan
+
+### 🪑 Table Management
+
+* List meja
+* Status meja (available / occupied)
+
+### 🍔 Food Management
+
+* List menu makanan
+
+### 🧾 Order System
+
+* Open order berdasarkan meja
+* Tambah item ke order
+* Hitung total otomatis
+* Detail order
+* Close order
 
 ---
 
@@ -20,150 +35,67 @@ Dibangun menggunakan Laravel 12 dan Laravel Sanctum untuk authentication.
 
 * Laravel 12
 * MySQL
-* Laravel Sanctum (API Authentication)
+* Laravel Sanctum
 
 ---
-## 🗄️ Database
 
-Database menggunakan MySQL.
-
-Table default dari Laravel:
-- users
-- migrations
-- cache, jobs, sessions
----
 ## ⚙️ Installation
-
-### 1. Clone Repository
 
 ```bash
 git clone https://github.com/ari10/backend-meja.git
-cd repo-name
-```
-
-### 2. Install Dependency
-
-```bash
+cd backend-repo
 composer install
-```
-
-### 3. Setup Environment
-
-```bash
 cp .env.example .env
-```
-
-Edit database di `.env`:
-
-```env
-DB_DATABASE=meja_db
-DB_USERNAME=root
-DB_PASSWORD=
-```
-
----
-
-### 4. Generate Key
-
-```bash
 php artisan key:generate
 ```
 
 ---
 
-### 5. Run Migration
+## 🗄️ Database Setup
 
 ```bash
-php artisan migrate
+php artisan migrate:fresh --seed
 ```
 
 ---
 
-### 6. Run Server
+## ▶️ Run Server
 
 ```bash
 php artisan serve
 ```
 
-Server berjalan di:
-
-```
-http://127.0.0.1:8000
-```
-
 ---
 
-## 🔑 API Endpoint
+## 🔑 API Endpoints
 
-### Register
+### Auth
 
-```
-POST /api/register
-```
+* POST `/api/register`
+* POST `/api/login`
+* POST `/api/logout`
 
-```json
-{
-  "name": "User",
-  "email": "user@mail.com",
-  "password": "123456",
-  "role": "pelayan"
-}
-```
+### Tables
 
----
+* GET `/api/tables`
 
-### Login
+### Foods
 
-```
-POST /api/login
-```
+* GET `/api/foods`
 
-```json
-{
-  "email": "user@mail.com",
-  "password": "123456"
-}
-```
+### Orders
 
----
-
-### Get User (Auth Required)
-
-```
-GET /api/me
-```
-
-Header:
-
-```
-Authorization: Bearer TOKEN
-```
-
----
-
-### Logout
-
-```
-POST /api/logout
-```
+* POST `/api/orders/open/{tableId}`
+* POST `/api/orders/{id}/add-item`
+* GET `/api/orders/{id}`
+* POST `/api/orders/{id}/close`
 
 ---
 
 ## 📌 Notes
 
-* Menggunakan Laravel Sanctum untuk authentication token.
-* Role saat ini:
+* Semua endpoint (kecuali login & register) menggunakan Bearer Token
+* Seeder otomatis membuat:
 
-  * pelayan
-  * kasir
-* Endpoint lain akan dikembangkan pada tahap berikutnya.
-
----
-
-## 📦 Next Development
-
-* Middleware Role (Authorization)
-* Dashboard Meja
-* CRUD Makanan
-* Order Management
-* Generate Receipt PDF
+  * 20 meja
+  * beberapa menu makanan

@@ -1,20 +1,16 @@
 <?php
 
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-// 🔐 CONTROLLERS
+// CONTROLLERS
 use App\Http\Controllers\API\AuthController;
 use App\Http\Controllers\API\TableController;
 use App\Http\Controllers\API\OrderController;
 use App\Http\Controllers\API\FoodController;
 
-// 🔐 MODELS
-use App\Models\Food;
-
 /*
 |--------------------------------------------------------------------------
-| Public Routes (No Auth)
+| PUBLIC ROUTES
 |--------------------------------------------------------------------------
 */
 
@@ -25,7 +21,7 @@ Route::post('/login', [AuthController::class, 'login']);
 
 /*
 |--------------------------------------------------------------------------
-| Protected Routes (Auth Sanctum)
+| PROTECTED ROUTES (SANCTUM)
 |--------------------------------------------------------------------------
 */
 
@@ -35,22 +31,27 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/me', [AuthController::class, 'me']);
     Route::post('/logout', [AuthController::class, 'logout']);
 
-    // TABLES
+    // TABLE
     Route::get('/tables', [TableController::class, 'index']);
 
-    // FOODS
-    Route::get('/foods', function () {
-        return Food::all();
-    });
-    Route::get('/foods', [FoodController::class, 'index']);
+    // FOOD (🔥 HAPUS DUPLICATE)
+    // Route::get('/foods', [FoodController::class, 'index']);
+    Route::get('/orders/history', [FoodController::class, 'index']);
     Route::post('/foods', [FoodController::class, 'store']);
+    Route::get('/foods', [FoodController::class, 'index']);
     Route::put('/foods/{id}', [FoodController::class, 'update']);
     Route::delete('/foods/{id}', [FoodController::class, 'destroy']);
-    
-    // ORDERS
-    Route::post('/orders/open/{tableId}', [OrderController::class, 'open']);
-    Route::post('/orders/{id}/add-item', [OrderController::class, 'addItem']);
-    Route::get('/orders/{id}', [OrderController::class, 'show']);
-    Route::post('/orders/{id}/close', [OrderController::class, 'close']);
 
+    // ORDER
+    Route::post('/orders/open/{tableId}', [OrderController::class, 'open']);
+    Route::get('/orders/by-table/{tableId}', [OrderController::class, 'byTable']);
+    Route::get('/orders/{id}', [OrderController::class, 'show']);
+    Route::post('/orders/{id}/add-item', [OrderController::class, 'addItem']);
+    Route::post('/orders/{id}/close', [OrderController::class, 'close']);
+    Route::get('/orders/history', [OrderController::class, 'history']);
+    Route::delete('/orders/{id}', [OrderController::class, 'destroy']);
+    Route::get('/orders/historyopen', [OrderController::class, 'historyopen']);
+    Route::put('/orders/{id}', [OrderController::class, 'update']);
+    // 🔥 HISTORY (SUDAH BENAR)
+    // Route::get('/orders/history', [OrderController::class, 'history']);
 });

@@ -7,19 +7,36 @@ use Illuminate\Http\Request;
 use App\Models\Order;
 use App\Models\Food;
 use App\Models\OrderItem;
+use App\Models\Table;
 
 class OrderController extends Controller
 {
     public function open($tableId)
-    {
+{
+    // 🔥 CEK DULU ADA ORDER YANG MASIH OPEN
+    $existing = Order::where('table_id', $tableId)
+        ->where('status', 'open')
+        ->first();
+
+    if ($existing) {
+        return response()->json($existing);
+    }
+
+    // 🔥 BUAT ORDER BARU
     $order = Order::create([
         'table_id' => $tableId,
         'user_id' => auth()->id(),
-        'status' => 'open'
+        'status' => 'open',
+        'total' => 0
+    ]);
+
+    // 🔥 UPDATE STATUS MEJA
+    \App\Models\Table::where('id', $tableId)->update([
+        'status' => 'occupied'
     ]);
 
     return response()->json($order);
-    }
+}
     public function addItem(Request $request, $orderId)
     {
     $food = Food::findOrFail($request->food_id);
@@ -46,9 +63,70 @@ class OrderController extends Controller
     public function close($id)
     {
     $order = Order::findOrFail($id);
-    $order->status = 'closed';
-    $order->save();
 
-    return response()->json(['message' => 'Order closed']);
+    $order->update([
+        'status' => 'closed'
+    ]);
+
+    // 🔥 BALIKIN MEJA JADI AVAILABLE
+    Table::where('id', $order->table_id)->update([
+        'status' => 'available'
+    ]);
+
+    return response()->json(['message' => 'Order selesai']);
+    }
+    public function byTable($tableId)
+    {
+    $order = Order::where('table_id', $tableId)
+        ->where('status', 'open')
+        ->with('items.food')
+        ->first();
+
+    return response()->json($order);
+    }
+    public function history()
+    {
+    $orders = Order::orderByRaw("
+        CASE 
+            WHEN status = 'open' THEN 0
+            WHEN status = 'closed' THEN 1
+        END
+    ")
+    ->latest()
+    ->get();
+
+    return response()->json($orders);
+    }
+     public function historyopen()
+    {
+    $orders = Order::where('status', 'open')
+            ->latest()
+            ->take(10) // 🔥 ambil 10 terakhir
+            ->get();
+
+        return response()->json($orders);
+    }
+    public function destroy($id)
+    {
+    $order = Order::findOrFail($id);
+    $order->delete();
+
+    return response()->json([
+        'message' => 'Order berhasil dihapus'
+    ]);
+    }
+    public function update($id, Request $request)
+    {
+    $order = Order::findOrFail($id);
+
+    $order->update([
+        'table_id' => $request->table_id,
+        'status' => $request->status
+    ]);
+
+    return response()->json([
+        'message' => 'Order berhasil diupdate',
+        'data' => $order
+    ]);
     }
 }

@@ -52,6 +52,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/orders/{id}', [OrderController::class, 'destroy']);
     Route::get('/orders/historyopen', [OrderController::class, 'historyopen']);
     Route::put('/orders/{id}', [OrderController::class, 'update']);
+    Route::get('/orders/{id}/receipt', [OrderController::class, 'receipt']);
     // 🔥 HISTORY (SUDAH BENAR)
     // Route::get('/orders/history', [OrderController::class, 'history']);
 });

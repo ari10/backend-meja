@@ -8,6 +8,7 @@ use App\Models\Order;
 use App\Models\Food;
 use App\Models\OrderItem;
 use App\Models\Table;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class OrderController extends Controller
 {
@@ -128,5 +129,23 @@ class OrderController extends Controller
         'message' => 'Order berhasil diupdate',
         'data' => $order
     ]);
+    }
+    public function receipt($id)
+    {
+    $order = Order::with('items.food', 'user')->findOrFail($id);
+
+    $groupedItems = $order->items->groupBy('food_id')->map(function ($items) {
+        return [
+            'name' => $items->first()->food->name ?? '-',
+            'qty' => $items->sum('qty'),
+            'price' => $items->first()->price ?? 0,
+            'total' => $items->sum(fn($i) => $i->qty * $i->price),
+        ];
+    });
+
+    return Pdf::loadView('receipt', [
+        'order' => $order,
+        'items' => $groupedItems
+    ])->stream();
     }
 }

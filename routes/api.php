@@ -18,6 +18,9 @@ use App\Http\Controllers\API\FoodController;
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
+// 🔥 TABLE (BIAR BISA DIAKSES TANPA LOGIN)
+Route::get('/tables', [TableController::class, 'index']);
+
 
 /*
 |--------------------------------------------------------------------------
@@ -31,14 +34,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/me', [AuthController::class, 'me']);
     Route::post('/logout', [AuthController::class, 'logout']);
 
-    // TABLE
-    Route::get('/tables', [TableController::class, 'index']);
-
-    // FOOD (🔥 HAPUS DUPLICATE)
-    // Route::get('/foods', [FoodController::class, 'index']);
-    Route::get('/orders/history', [FoodController::class, 'index']);
-    Route::post('/foods', [FoodController::class, 'store']);
+    // FOOD
     Route::get('/foods', [FoodController::class, 'index']);
+    Route::post('/foods', [FoodController::class, 'store']);
     Route::put('/foods/{id}', [FoodController::class, 'update']);
     Route::delete('/foods/{id}', [FoodController::class, 'destroy']);
 
@@ -48,11 +46,16 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/orders/{id}', [OrderController::class, 'show']);
     Route::post('/orders/{id}/add-item', [OrderController::class, 'addItem']);
     Route::post('/orders/{id}/close', [OrderController::class, 'close']);
+
+    // 🔥 HISTORY (rapih & benar)
     Route::get('/orders/history', [OrderController::class, 'history']);
-    Route::delete('/orders/{id}', [OrderController::class, 'destroy']);
     Route::get('/orders/historyopen', [OrderController::class, 'historyopen']);
+
+    // CRUD tambahan
     Route::put('/orders/{id}', [OrderController::class, 'update']);
+    Route::delete('/orders/{id}', [OrderController::class, 'destroy']);
+
+    // RECEIPT PDF
     Route::get('/orders/{id}/receipt', [OrderController::class, 'receipt']);
-    // 🔥 HISTORY (SUDAH BENAR)
-    // Route::get('/orders/history', [OrderController::class, 'history']);
+
 });

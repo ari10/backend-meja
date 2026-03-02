@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('table_id')->constrained()->cascadeOnDelete();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->enum('status', ['open', 'closed'])->default('open');
+            $table->enum('status', ['open', 'process', 'closed'])->default('open');
             $table->integer('total')->default(0);
             $table->timestamps();
         });

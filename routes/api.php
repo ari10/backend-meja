@@ -35,7 +35,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
 
     // FOOD
-    Route::get('/foods', [FoodController::class, 'index']);
+    // Route::get('/foods', [FoodController::class, 'index']);
+    Route::get('/foods',  [FoodController::class, 'index']);
     Route::post('/foods', [FoodController::class, 'store']);
     Route::put('/foods/{id}', [FoodController::class, 'update']);
     Route::delete('/foods/{id}', [FoodController::class, 'destroy']);
@@ -46,9 +47,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/orders/{id}', [OrderController::class, 'show']);
     Route::post('/orders/{id}/add-item', [OrderController::class, 'addItem']);
     Route::post('/orders/{id}/close', [OrderController::class, 'close']);
+    Route::post('/orders/{id}/process', [OrderController::class, 'process']);
 
-    // 🔥 HISTORY (rapih & benar)
+    // HISTORY  
     Route::get('/orders/history', [OrderController::class, 'history']);
+    Route::get('/history', [OrderController::class, 'history']);
     Route::get('/orders/historyopen', [OrderController::class, 'historyopen']);
 
     // CRUD tambahan

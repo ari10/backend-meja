@@ -37,7 +37,8 @@ class OrderController extends Controller
     ]);
 
     return response()->json($order);
-}
+    }
+
     public function addItem(Request $request, $orderId)
     {
     $food = Food::findOrFail($request->food_id);
@@ -56,11 +57,13 @@ class OrderController extends Controller
 
     return response()->json($item);
     }
+
     public function show($id)
     {
     $order = Order::with('items.food')->findOrFail($id);
     return response()->json($order);
     }
+
     public function close($id)
     {
     $order = Order::findOrFail($id);
@@ -76,6 +79,21 @@ class OrderController extends Controller
 
     return response()->json(['message' => 'Order selesai']);
     }
+
+    public function process($id)
+    {
+    $order = Order::findOrFail($id);
+
+    // ubah status jadi processing (kitchen)
+    $order->update([
+        'status' => 'process'
+    ]);
+
+    return response()->json([
+        'message' => 'Order dikirim ke kitchen'
+    ]);
+    }
+
     public function byTable($tableId)
     {
     $order = Order::where('table_id', $tableId)
@@ -85,6 +103,7 @@ class OrderController extends Controller
 
     return response()->json($order);
     }
+
     public function history()
     {
     $orders = Order::orderByRaw("
@@ -98,6 +117,7 @@ class OrderController extends Controller
 
     return response()->json($orders);
     }
+    
      public function historyopen()
     {
     $orders = Order::where('status', 'open')

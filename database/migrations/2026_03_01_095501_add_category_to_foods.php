@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
      Schema::table('foods', function (Blueprint $table) {
-    $table->string('category')->default('main');
+ 
     });
     }
 

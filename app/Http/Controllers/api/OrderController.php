@@ -14,7 +14,7 @@ class OrderController extends Controller
 {
     public function open($tableId)
 {
-    // 🔥 CEK DULU ADA ORDER YANG MASIH OPEN
+    // CEK DULU ADA ORDER YANG MASIH OPEN
     $existing = Order::where('table_id', $tableId)
         ->where('status', 'open')
         ->first();
@@ -23,7 +23,7 @@ class OrderController extends Controller
         return response()->json($existing);
     }
 
-    // 🔥 BUAT ORDER BARU
+    // BUAT ORDER BARU
     $order = Order::create([
         'table_id' => $tableId,
         'user_id' => auth()->id(),
@@ -31,7 +31,7 @@ class OrderController extends Controller
         'total' => 0
     ]);
 
-    // 🔥 UPDATE STATUS MEJA
+    // UPDATE STATUS MEJA
     \App\Models\Table::where('id', $tableId)->update([
         'status' => 'occupied'
     ]);
@@ -72,7 +72,7 @@ class OrderController extends Controller
         'status' => 'closed'
     ]);
 
-    // 🔥 BALIKIN MEJA JADI AVAILABLE
+    // BALIKIN MEJA JADI AVAILABLE
     Table::where('id', $order->table_id)->update([
         'status' => 'available'
     ]);
@@ -117,12 +117,12 @@ class OrderController extends Controller
 
     return response()->json($orders);
     }
-    
+
      public function historyopen()
     {
     $orders = Order::where('status', 'open')
             ->latest()
-            ->take(10) // 🔥 ambil 10 terakhir
+            ->take(10) // ambil 10 terakhir
             ->get();
 
         return response()->json($orders);

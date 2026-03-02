@@ -1,41 +1,28 @@
-# 🍽️ Resto App - Backend API
+# 🍽️ POS Backend API (Laravel)
 
-Backend API untuk aplikasi manajemen restoran, dibangun menggunakan Laravel.
+## 📌 Overview
+
+Backend API untuk sistem POS (Point of Sale) restoran menggunakan Laravel + Sanctum.
 
 ---
 
 ## 🚀 Features
 
-### 🔐 Authentication
-
-* Login & Register
-* Token-based authentication (Sanctum)
-* Role: kasir & pelayan
-
-### 🪑 Table Management
-
-* List meja
-* Status meja (available / occupied)
-
-### 🍔 Food Management
-
-* List menu makanan
-
-### 🧾 Order System
-
-* Open order berdasarkan meja
-* Tambah item ke order
-* Hitung total otomatis
-* Detail order
-* Close order
+* Authentication (Login, Register, Logout)
+* Table Management
+* Order Management (Open, Add Item, Process, Close)
+* Transaction History
+* PDF Receipt (Struk)
+* Role-based (Kasir & Pelayan)
 
 ---
 
 ## 🛠️ Tech Stack
 
-* Laravel 12
-* MySQL
+* Laravel 10+
 * Laravel Sanctum
+* MySQL
+* DomPDF
 
 ---
 
@@ -43,23 +30,21 @@ Backend API untuk aplikasi manajemen restoran, dibangun menggunakan Laravel.
 
 ```bash
 git clone https://github.com/ari10/backend-meja.git
-cd backend-repo
+cd pos-backend
+
 composer install
 cp .env.example .env
 php artisan key:generate
 ```
 
----
-
-## 🗄️ Database Setup
+### Setup Database
 
 ```bash
-php artisan migrate:fresh --seed
+php artisan migrate
+php artisan db:seed
 ```
 
----
-
-## ▶️ Run Server
+### Run Server
 
 ```bash
 php artisan serve
@@ -67,35 +52,51 @@ php artisan serve
 
 ---
 
-## 🔑 API Endpoints
+## 🔐 Authentication
+
+Gunakan Bearer Token:
+
+```
+Authorization: Bearer {token}
+```
+
+---
+
+## 📡 API Endpoints
 
 ### Auth
 
 * POST `/api/register`
 * POST `/api/login`
-* POST `/api/logout`
+* GET `/api/me`
 
 ### Tables
 
 * GET `/api/tables`
 
-### Foods
-
-* GET `/api/foods`
-
 ### Orders
 
 * POST `/api/orders/open/{tableId}`
 * POST `/api/orders/{id}/add-item`
-* GET `/api/orders/{id}`
+* POST `/api/orders/{id}/process`
 * POST `/api/orders/{id}/close`
+* GET `/api/orders/{id}`
+* GET `/api/orders/history`
+* DELETE `/api/orders/{id}`
+
+### Receipt
+
+* GET `/api/orders/{id}/receipt`
 
 ---
 
-## 📌 Notes
+## 📄 Notes
 
-* Semua endpoint (kecuali login & register) menggunakan Bearer Token
-* Seeder otomatis membuat:
+* Status order: `open → process → closed`
+* Meja hanya kembali available saat `closed`
 
-  * 20 meja
-  * beberapa menu makanan
+---
+
+## ✅ Status
+
+✔️ Production Ready (Mini Project)

@@ -152,20 +152,40 @@ class OrderController extends Controller
     }
     public function receipt($id)
     {
-    $order = Order::with('items.food', 'user')->findOrFail($id);
+    try {
+        $order = Order::with(['items.food', 'user'])->find($id);
 
-    $groupedItems = $order->items->groupBy('food_id')->map(function ($items) {
-        return [
-            'name' => $items->first()->food->name ?? '-',
-            'qty' => $items->sum('qty'),
-            'price' => $items->first()->price ?? 0,
-            'total' => $items->sum(fn($i) => $i->qty * $i->price),
-        ];
-    });
+        if (!$order) {
+            return response()->json([
+                'message' => 'Order tidak ditemukan'
+            ], 404);
+        }
 
-    return Pdf::loadView('receipt', [
-        'order' => $order,
-        'items' => $groupedItems
-    ])->stream();
+        //  GROUP ITEM (gabung item sama)
+        $groupedItems = $order->items->groupBy('food_id')->map(function ($items) {
+            return [
+                'name' => $items->first()->food->name ?? 'Menu tidak ditemukan',
+                'qty' => $items->sum('qty'),
+                'price' => $items->first()->price ?? 0,
+                'total' => $items->sum(function ($i) {
+                    return $i->qty * $i->price;
+                }),
+            ];
+        });
+
+        //  LOAD PDF
+        $pdf = Pdf::loadView('receipt', [
+            'order' => $order,
+            'items' => $groupedItems
+        ]);
+
+        return $pdf->stream('receipt-'.$order->id.'.pdf');
+
+    } catch (\Exception $e) {
+        return response()->json([
+            'message' => 'Gagal generate receipt',
+            'error' => $e->getMessage()
+        ], 500);
+    }
     }
 }

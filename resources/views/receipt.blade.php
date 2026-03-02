@@ -23,7 +23,7 @@
 
 <div class="center">
     <h3>WARUNG KITA SEMUA</h3>
-    <p>Order #{{ $order->id }}</p>
+    <p>No Pesanan #{{ $order->id }}</p>
 </div>
 
 <div class="line"></div>
